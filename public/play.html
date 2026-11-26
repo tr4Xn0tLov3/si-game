@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b18">
+  <title>Игрок — Своя Игра</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230e2f7a'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23ffcc33' font-family='Arial Black'>?</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="play-body">
+  <div id="toast" class="toast" hidden></div>
+
+  <!-- ВХОД -->
+  <section id="p-join" class="pscreen">
+    <div class="join-hero">
+      <div class="logo">СВОЯ<span>ИГРА</span></div>
+      <h1>ВХОД В ИГРУ</h1>
+      <label class="field">
+        <span>Код игры</span>
+        <input id="inCode" type="text" maxlength="4" placeholder="XXXX" autocapitalize="characters" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>Твоё имя</span>
+        <input id="inName" type="text" maxlength="24" placeholder="Например, Аня" autocomplete="nickname">
+      </label>
+      <div class="field">
+        <span>Твой аватар</span>
+        <div id="emojiPick" class="emoji-pick"></div>
+      </div>
+      <button id="btnJoin" class="btn btn-gold btn-xl">ВОЙТИ</button>
+      <div id="joinErr" class="join-err" hidden></div>
+    </div>
+  </section>
+
+  <!-- ОЖИДАНИЕ -->
+  <section id="p-wait" class="pscreen" hidden>
+    <div class="wait-wrap">
+      <div class="wait-pulse">⏳</div>
+      <h1>ЖДЁМ НАЧАЛА</h1>
+      <div class="wait-sub">Ведущий скоро запустит игру</div>
+      <div class="glass wait-players">
+        <div class="panel-title">ИГРОКИ</div>
+        <div id="waitPlayers" class="player-chips"></div>
+      </div>
+      <div class="wait-me glass" id="waitMe"></div>
+    </div>
+  </section>
+
+  <!-- ДОСКА (вид с телефона) -->
+  <section id="p-board" class="pscreen" hidden>
+    <header class="p-header glass">
+      <div id="pbMe" class="p-me"></div>
+      <div id="pbScore" class="p-score">0</div>
+    </header>
+    <div id="pBoard" class="board board-mini"></div>
+    <div class="p-hint">Ход ведущего — выбирайте вопрос на большом экране</div>
+  </section>
+
+  <!-- ВОПРОС -->
+  <section id="p-question" class="pscreen" hidden>
+    <header class="p-header glass">
+      <div id="pqMe" class="p-me"></div>
+      <div id="pqScore" class="p-score">0</div>
+    </header>
+
+    <div class="pq-meta">
+      <div id="pqCat" class="q-cat">—</div>
+      <div id="pqVal" class="q-val">0</div>
+    </div>
+    <div id="pqTimer" class="pq-timer" hidden><div id="pqTimerBar"></div><span id="pqTimerTxt"></span></div>
+    <div id="pqText" class="q-text q-text-phone">…</div>
+    <img id="pqImg" class="q-img" alt="" hidden>
+
+    <div id="pqQueue" class="pq-queue" hidden></div>
+
+    <div id="pqVerdict" class="q-verdict" hidden></div>
+
+    <div id="pqReveal" class="pq-reveal" hidden>
+      <div class="q-reveal-label">ОТВЕТ</div>
+      <div id="pqAnswer" class="q-answer">—</div>
+    </div>
+
+    <div class="buzz-zone">
+      <button id="btnBuzz" class="buzz-btn">БЕРУ!</button>
+      <div id="buzzSub" class="buzz-sub"></div>
+    </div>
+  </section>
+
+  <!-- ФИНАЛ -->
+  <section id="p-final" class="pscreen" hidden>
+    <header class="p-header glass">
+      <div id="pfMe" class="p-me"></div>
+      <div id="pfScore" class="p-score">0</div>
+    </header>
+    <div class="final-emoji">🏆</div>
+    <div id="pfStage" class="final-stage">ФИНАЛ</div>
+    <div id="pfCat" class="final-cat">—</div>
+
+    <div id="pfWagerBox" class="glass pf-box" hidden>
+      <div class="pf-label">Твоя ставка (до <b id="pfMax">0</b>)</div>
+      <div class="wager-quick">
+        <button class="btn btn-ghost btn-sm" data-w="0">0</button>
+        <button class="btn btn-ghost btn-sm" data-w="half">Половина</button>
+        <button class="btn btn-ghost btn-sm" data-w="all">Всё</button>
+      </div>
+      <input id="pfWager" type="number" inputmode="numeric" min="0" step="10" value="0">
+      <button id="btnWager" class="btn btn-gold">Поставить</button>
+      <div id="pfWagerOk" class="pf-ok" hidden>✓ Ставка принята</div>
+    </div>
+
+    <div id="pfAnswerBox" class="glass pf-box" hidden>
+      <div id="pfQLabel" class="pf-label">Твой ответ</div>
+      <div id="pfQ" class="pf-q" hidden></div>
+      <input id="pfAnswer" type="text" maxlength="500" placeholder="Впиши ответ…">
+      <button id="btnFinalAnswer" class="btn btn-gold">Отправить</button>
+      <div id="pfAnswerOk" class="pf-ok" hidden>✓ Ответ отправлен</div>
+    </div>
+
+    <div id="pfReveal" class="pf-reveal" hidden>
+      <div id="pfQ2" class="pf-q"></div>
+      <div id="pfA2" class="q-answer"></div>
+      <div id="pfResults" class="pf-results"></div>
+    </div>
+  </section>
+
+  <!-- ИТОГИ -->
+  <section id="p-ended" class="pscreen" hidden>
+    <div class="ended-wrap">
+      <div class="trophy">🏆</div>
+      <h2>ИГРА ОКОНЧЕНА</h2>
+      <div id="pPodium" class="podium"></div>
+      <a class="btn btn-ghost" href="/">На главную</a>
+    </div>
+  </section>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/play.js"></script>
+</body>
+</html>

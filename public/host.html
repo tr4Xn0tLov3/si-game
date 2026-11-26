@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b18">
+  <title>Ведущий — Своя Игра</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230e2f7a'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23ffcc33' font-family='Arial Black'>?</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="host-body">
+  <div id="toast" class="toast" hidden></div>
+
+  <header class="topbar">
+    <div class="logo">СВОЯ<span>ИГРА</span></div>
+    <div class="topbar-mid">
+      <div id="roomChip" class="room-chip" hidden>КОД <b id="roomCodeTxt">----</b></div>
+      <div id="timerChip" class="timer-chip" hidden><span id="timerTxt">60</span></div>
+    </div>
+    <div class="topbar-right">
+      <span class="kbd-hint">Y/1 ✓ · N/0 ✗ · Space ответ · Enter к доске · R сброс</span>
+      <button id="btnSound" class="icon-btn" title="Звук">🔊</button>
+    </div>
+  </header>
+
+  <!-- ЛОББИ -->
+  <section id="s-lobby" class="screen">
+    <div class="lobby-grid">
+      <div class="join-panel glass">
+        <div class="join-label">ДАЙТЕ ДРУЗЬЯМ ЭТОТ КОД</div>
+        <div id="bigCode" class="big-code">····</div>
+        <div class="qr-wrap">
+          <img id="qrImg" alt="QR" hidden>
+          <div id="joinLink" class="join-link">…</div>
+        </div>
+        <button id="btnCopy" class="btn btn-ghost">📋 Скопировать ссылку</button>
+        <div class="join-hint">Друзья заходят на этот сайт и нажимают «Войти в игру»</div>
+      </div>
+
+      <div class="lobby-right">
+        <div class="glass lobby-players">
+          <div class="panel-title">ИГРОКИ <span id="lobbyCount" class="count-pill">0</span></div>
+          <div id="lobbyPlayers" class="player-chips"></div>
+          <div id="lobbyEmpty" class="lobby-empty">Пока никто не подключился…<br><small>Отправьте ссылку друзьям</small></div>
+        </div>
+
+        <div class="glass lobby-pack">
+          <div class="panel-title">ПАКЕТ ВОПРОСОВ</div>
+          <div id="packTitle" class="pack-title">…</div>
+          <div id="packMeta" class="pack-meta"></div>
+          <div class="lobby-actions">
+            <label class="btn btn-ghost" for="packFile">📂 Загрузить свой JSON</label>
+            <input id="packFile" type="file" accept=".json,application/json" hidden>
+            <button id="btnPaste" class="btn btn-ghost">✍️ Вставить JSON</button>
+          </div>
+          <details class="format-help">
+            <summary>Формат пакета</summary>
+            <pre>{
+  "title": "Мой пакет",
+  "categories": [
+    { "title": "ТЕМА",
+      "questions": [
+        { "value": 100,
+          "q": "Вопрос?",
+          "a": "Ответ" } ] } ],
+  "final": { "category": "ФИНАЛ",
+              "q": "…", "a": "…" }
+}</pre>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <div class="lobby-footer">
+      <button id="btnStart" class="btn btn-gold btn-xl">▶ НАЧАТЬ ИГРУ</button>
+    </div>
+  </section>
+
+  <!-- ДОСКА -->
+  <section id="s-board" class="screen" hidden>
+    <div class="board-layout">
+      <div id="board" class="board"></div>
+      <aside class="scorebar glass">
+        <div class="panel-title">СЧЁТ</div>
+        <div id="scoreList" class="score-list"></div>
+        <div id="boardDone" class="board-done" hidden>
+          <div class="done-emoji">🏁</div>
+          <div>Все вопросы взяты!</div>
+          <button id="btnFinal" class="btn btn-gold">Перейти к финалу</button>
+          <button id="btnEndNoFinal" class="btn btn-ghost">Завершить без финала</button>
+        </div>
+        <div class="scorebar-foot">
+          <button id="btnRestart" class="btn btn-ghost btn-sm">🔄 Новая игра</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ВОПРОС -->
+  <section id="s-question" class="screen" hidden>
+    <div class="q-layout">
+      <div class="q-main">
+        <div class="q-meta">
+          <div id="qCategory" class="q-cat">—</div>
+          <div id="qValue" class="q-val">0</div>
+        </div>
+        <div id="qText" class="q-text">…</div>
+        <img id="qImg" class="q-img" alt="" hidden>
+        <div id="qReveal" class="q-reveal" hidden>
+          <div class="q-reveal-label">ОТВЕТ</div>
+          <div id="qAnswer" class="q-answer">—</div>
+        </div>
+        <div id="qVerdict" class="q-verdict" hidden></div>
+      </div>
+
+      <div class="q-side glass">
+        <div class="panel-title">НАЖАЛИ «БЕРУ»</div>
+        <div id="qQueue" class="q-queue">
+          <div class="q-queue-empty">Ждём смелых…</div>
+        </div>
+        <div id="qPeek" class="q-peek" hidden>Ответ для ведущего: <b id="qPeekTxt"></b></div>
+      </div>
+    </div>
+
+    <div class="q-controls">
+      <button id="btnTimer30" class="btn btn-ghost">⏱ 30с</button>
+      <button id="btnTimer60" class="btn btn-ghost">⏱ 60с</button>
+      <button id="btnTimerOff" class="btn btn-ghost">⏹ стоп</button>
+      <span class="ctrl-sep"></span>
+      <button id="btnReveal" class="btn btn-cyan">Показать ответ <kbd>Space</kbd></button>
+      <button id="btnCorrect" class="btn btn-ok">✅ Верно <kbd>Y</kbd></button>
+      <button id="btnWrong" class="btn btn-bad">❌ Неверно <kbd>N</kbd></button>
+      <button id="btnQueueReset" class="btn btn-ghost">Сброс очереди <kbd>R</kbd></button>
+      <span class="ctrl-sep"></span>
+      <button id="btnClose" class="btn btn-gold">К доске <kbd>Enter</kbd></button>
+    </div>
+  </section>
+
+  <!-- ФИНАЛ -->
+  <section id="s-final" class="screen" hidden>
+    <div class="final-wrap">
+      <div class="final-head">
+        <div class="final-emoji">🏆</div>
+        <h2>ФИНАЛ</h2>
+        <div id="finalStage" class="final-stage">Ставки</div>
+      </div>
+
+      <div id="finalSetup" class="glass final-setup" hidden>
+        <div class="panel-title">ВОПРОС ФИНАЛА</div>
+        <label>Категория<input id="finCat" type="text" maxlength="60" placeholder="ФИНАЛ"></label>
+        <label>Вопрос<textarea id="finQ" rows="3" maxlength="4000" placeholder="Текст вопроса…"></textarea></label>
+        <label>Ответ<input id="finA" type="text" maxlength="1500" placeholder="Эталонный ответ"></label>
+        <div class="modal-actions">
+          <button id="btnFinalCancel" class="btn btn-ghost">← К доске</button>
+          <button id="btnFinalStart" class="btn btn-gold">🚀 Начать финал</button>
+        </div>
+      </div>
+
+      <div id="finalLive" class="final-live" hidden>
+        <div id="finalCat" class="final-cat">—</div>
+        <div id="finalQ" class="final-q" hidden></div>
+        <div id="finalA" class="final-a" hidden></div>
+        <div id="finalList" class="final-list"></div>
+        <div class="q-controls">
+          <button id="btnFinalNext" class="btn btn-gold">Дальше</button>
+          <button id="btnFinalDone" class="btn btn-cyan" hidden>Показать итоги</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИТОГИ -->
+  <section id="s-ended" class="screen" hidden>
+    <div class="ended-wrap">
+      <div class="trophy">🏆</div>
+      <h2>ИГРА ОКОНЧЕНА</h2>
+      <div id="podium" class="podium"></div>
+      <button id="btnRestart2" class="btn btn-gold btn-xl">🔄 Сыграть ещё раз</button>
+      <a class="btn btn-ghost" href="/">На главную</a>
+    </div>
+  </section>
+
+  <!-- модалка вставки JSON -->
+  <div id="pasteModal" class="modal" hidden>
+    <div class="modal-card glass">
+      <div class="panel-title">ВСТАВИТЬ ПАКЕТ (JSON)</div>
+      <textarea id="pasteArea" rows="12" placeholder='{"title":"…","categories":[…]}'></textarea>
+      <div class="modal-actions">
+        <button id="btnPasteCancel" class="btn btn-ghost">Отмена</button>
+        <button id="btnPasteOk" class="btn btn-gold">Импортировать</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/host.js"></script>
+</body>
+</html>

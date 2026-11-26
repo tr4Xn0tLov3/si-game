@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b18">
+  <title>Своя Игра — фановая викторина</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230e2f7a'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23ffcc33' font-family='Arial Black'>?</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="landing">
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true" id="stars"></div>
+
+  <main class="landing-inner">
+    <div class="badge">ФАНОВЫЙ ВЕЧЕР С ДРУЗЬЯМИ</div>
+    <h1 class="mega-title">СВОЯ<span>ИГРА</span></h1>
+    <p class="tagline">Классическая доска с категориями и суммами.<br>Все играют со своих телефонов — «Беру» жмётся в моменте.</p>
+
+    <div class="landing-cards">
+      <a class="card card-host" href="/host">
+        <div class="card-emoji">🎬</div>
+        <div class="card-title">Создать игру</div>
+        <div class="card-sub">Вы — ведущий: доска на большом экране, вопросы и счёт</div>
+        <div class="card-arrow">→</div>
+      </a>
+      <a class="card card-play" href="/play">
+        <div class="card-emoji">📱</div>
+        <div class="card-title">Войти в игру</div>
+        <div class="card-sub">Игрок: введи код и имя — и жми «Беру» со своего телефона</div>
+        <div class="card-arrow">→</div>
+      </a>
+    </div>
+
+    <div class="howto">
+      <div class="howto-step"><span>1</span>Ведущий открывает игру и показывает код / QR</div>
+      <div class="howto-step"><span>2</span>Друзья заходят по ссылке со своих телефонов</div>
+      <div class="howto-step"><span>3</span>Вопрос на большом экране — кто первый жмёт «Беру», тот и отвечает</div>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script>
+    // лёгкие «звёзды» на фоне
+    (function () {
+      const box = document.getElementById('stars');
+      for (let i = 0; i < 60; i++) {
+        const s = document.createElement('i');
+        s.style.left = (Math.random() * 100) + '%';
+        s.style.top = (Math.random() * 100) + '%';
+        s.style.animationDelay = (Math.random() * 4) + 's';
+        s.style.animationDuration = (3 + Math.random() * 4) + 's';
+        box.appendChild(s);
+      }
+    })();
+  </script>
+</body>
+</html>
